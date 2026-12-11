@@ -2,9 +2,6 @@ import asyncHandler from 'express-async-handler'
 import UserModel from '../models/user.js'
 
 const getUsers = asyncHandler(async (req, res) => {
-    /* const users = await UserModel.findAll();
-    res.status(200).json(users); */
-    //return UserModel.orm.public.User.select(...publicFields).all();
     const users = await UserModel.findAll();
     res.status(200).json(users);
 });
