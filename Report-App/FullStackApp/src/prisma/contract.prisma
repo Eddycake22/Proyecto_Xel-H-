@@ -1,0 +1,47 @@
+// use prisma-8
+// Contract inferred from the live database schema. Edit as needed, then run `prisma contract emit`.
+
+model User {
+  id        Uuid                     @id(map: "user_pkey") @default(sql`gen_random_uuid()`)
+  createdAt DateTime(precision: 6)   @default(now()) @map("created_at")
+  name      String(storage: varchar)
+  email     String                   @unique(map: "user_email_key")
+  password  String(storage: varchar)
+
+  report Report[]
+  @@rls
+  @@map("user")
+}
+
+model Report {
+  id          Uuid                     @id(map: "report_pkey") @default(sql`gen_random_uuid()`)
+  createdAt   DateTime(precision: 6)   @default(now()) @map("created_at")
+  name        String(storage: varchar)
+  brand       String(storage: varchar)                 
+  device      String(storage: varchar)
+  active      Int                      @unique(map: "report_brand_key")
+  placa       String(storage: varchar)
+  comentarios String(storage: varchar)
+  urlImage    String(storage: varchar) @map("url_image")
+  
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+  userId      Uuid                     @map("user_id")
+  @@rls
+  @@map("report")
+}
+
+namespace extensions {
+  extension pg_stat_statements {
+  }
+
+  extension pgcrypto {
+  }
+
+  extension uuid-ossp {
+  }
+}
+
+namespace vault {
+  extension supabase_vault {
+  }
+}
